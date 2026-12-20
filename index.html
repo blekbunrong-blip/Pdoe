@@ -5,17 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PDoE</title>
 <meta name="apple-mobile-web-app-title" content="PDoE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#103f35">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>
-// The home-screen icon is saved with ?app=1 and opens in the normal browser (Safari/Chrome keep the portal sign-in).
-// Opened from the QR code or a link: stay on this page so it can be added, and mark the address so the saved icon jumps.
-(function(){var sa=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);window.pdoeWebApp=sa;if(!sa&&/[?&]app=1/.test(location.search)){location.replace("https://script.google.com/macros/s/AKfycby1X8pfVH2qQvNp9pste6SXwbVwEW4mljxT65HDQgtR1n1JvedT1o4sOP0p58I39siI/exec")}else{try{history.replaceState(null,"",location.pathname+"?app=1")}catch(e){}}})();
-</script>
 <style>
-html,body{margin:0;min-height:100%;background:#103f35;color:#e7f4ed;font-family:"Kantumruy Pro","Khmer OS Siemreap",system-ui,sans-serif}
+html,body{margin:0;height:100%;background:#103f35;color:#e7f4ed;font-family:"Kantumruy Pro","Khmer OS Siemreap",system-ui,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
 main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:28px 22px;box-sizing:border-box;max-width:460px;margin:0 auto}
 img{width:104px;height:104px;border-radius:24px;background:#fff}
 h1{font-size:22px;margin:6px 0 0}small{color:#b7d3c6;font-size:14.5px}
@@ -23,6 +22,7 @@ h1{font-size:22px;margin:6px 0 0}small{color:#b7d3c6;font-size:14.5px}
 .how{background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:14px 16px;text-align:left;font-size:15px;line-height:1.9;width:100%;box-sizing:border-box;margin-top:10px}
 .how b{color:#f1c66a}.how ol{margin:6px 0 0;padding-left:22px}.k{display:inline-block;border:1px solid #ffffff55;border-radius:6px;padding:0 6px;font-weight:700}
 .note{font-size:13px;color:#9fbdb1;margin-top:6px}
+body.app main{display:none}body.app #app{display:block}
 </style>
 </head>
 <body>
@@ -31,18 +31,44 @@ h1{font-size:22px;margin:6px 0 0}small{color:#b7d3c6;font-size:14.5px}
 <h1>ប្រព័ន្ធការងារមន្ត្រី</h1>
 <small>មន្ទីរបរិស្ថានខេត្តសៀមរាប</small>
 <div class="how" id="how"><b>ដាក់លើអេក្រង់ទូរស័ព្ទ (មានឡូហ្គោ)</b><ol id="steps"></ol></div>
-<a class="go" href="https://script.google.com/macros/s/AKfycby1X8pfVH2qQvNp9pste6SXwbVwEW4mljxT65HDQgtR1n1JvedT1o4sOP0p58I39siI/exec">បើកប្រព័ន្ធ / Open portal</a>
+<a class="go" href="./?app=1">បើកប្រព័ន្ធ / Open portal</a>
 <div class="note">បន្ទាប់ពីបន្ថែមរួច សូមចុចរូបតំណាង PDoE លើអេក្រង់ ដើម្បីបើកប្រព័ន្ធ</div>
 </main>
+<iframe id="app" title="PDoE" allow="clipboard-write; camera; geolocation"></iframe>
 <script>
+(function(){
+var PORTAL="https://script.google.com/macros/s/AKfycby1X8pfVH2qQvNp9pste6SXwbVwEW4mljxT65HDQgtR1n1JvedT1o4sOP0p58I39siI/exec";
+var standalone=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+var app=standalone||/[?&]app=1/.test(location.search);
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua),inApp=/Telegram|FBAN|FBAV|Instagram|Line\//.test(ua);
-var s=document.getElementById('steps');
-if(window.pdoeWebApp){document.getElementById('how').innerHTML='<b>⚠ រូបតំណាងនេះបើកជា Web App ដែលមិនចងចាំការចូលប្រព័ន្ធ</b><ol><li>លុបរូបតំណាង PDoE ចេញពីអេក្រង់</li><li>បើក Safari ហើយបន្ថែមម្ដងទៀត</li><li>ពេលឃើញ <b>Open as Web App</b> សូម<b>បិទ</b>វា រួចចុច <b>Add</b></li></ol>';s=null}
-if(s)
-s.innerHTML=inApp?'<li>ចុច <span class="k">⋮</span> ឬ <span class="k">…</span> ហើយជ្រើស <b>Open in browser</b> (Safari / Chrome)</li><li>បន្ទាប់មកធ្វើតាមជំហាននៅទីនោះ</li>'
-:ios?'<li>ចុចប៊ូតុងចែករំលែក <span class="k">⬆︎</span> (Safari)</li><li>ជ្រើស <b>Add to Home Screen</b></li><li>បើឃើញ <b>Open as Web App</b> សូម<b>បិទ</b>វា</li><li>ចុច <b>Add</b></li>'
-:android?'<li>ចុច <span class="k">⋮</span> (Chrome)</li><li>ជ្រើស <b>Add to Home screen</b> ឬ <b>Install app</b></li><li>ចុច <b>Add</b> / <b>Install</b></li>'
-:'<li>នៅលើកុំព្យូទ័រ អាចចុច «បើកប្រព័ន្ធ» ខាងក្រោម</li>';
+if(!app){
+  // Opened from the QR code or a link: stay here so it can be added; the saved icon will open the app view.
+  try{history.replaceState(null,"",location.pathname+"?app=1")}catch(e){}
+  document.getElementById('steps').innerHTML=inApp?'<li>ចុច <span class="k">⋮</span> ឬ <span class="k">…</span> ហើយជ្រើស <b>Open in browser</b> (Safari / Chrome)</li><li>បន្ទាប់មកធ្វើតាមជំហាននៅទីនោះ</li>'
+  :ios?'<li>ចុចប៊ូតុងចែករំលែក <span class="k">⬆︎</span> (Safari)</li><li>ជ្រើស <b>Add to Home Screen</b></li><li>ចុច <b>Add</b></li>'
+  :android?'<li>ចុច <span class="k">⋮</span> (Chrome)</li><li>ជ្រើស <b>Add to Home screen</b> ឬ <b>Install app</b></li><li>ចុច <b>Add</b> / <b>Install</b></li>'
+  :'<li>នៅលើកុំព្យូទ័រ អាចចុច «បើកប្រព័ន្ធ» ខាងក្រោម</li>';
+  return;
+}
+// App view: show the portal here and keep its sign-in key in this page's own storage (iPhones keep this; they wipe it inside Google's frame).
+document.body.className='app';
+var frame=document.getElementById('app');
+var KEY='pdoe.portal.signin',TRUST='pdoe.portal.trust';
+function fromPortal(e){
+  if(!/^https:\/\/n-[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return false;
+  // the message must come from inside our own portal frame
+  try{var w=e.source;for(var i=0;i<6&&w;i++){if(w===frame.contentWindow)return true;if(w===w.parent)break;w=w.parent}}catch(x){}
+  return false;
+}
+window.addEventListener('message',function(e){
+  var d=e.data;if(!d||d.pdoe!==1||!fromPortal(e))return;
+  if(d.type==='get'){var t='',r='';try{t=localStorage.getItem(KEY)||'';r=localStorage.getItem(TRUST)||''}catch(x){}
+    e.source.postMessage({pdoe:1,type:'token',token:t,trust:r},e.origin)}
+  else if(d.type==='save'){try{if(typeof d.token==='string'&&d.token)localStorage.setItem(KEY,d.token.slice(0,200));else localStorage.removeItem(KEY);
+    if(typeof d.trust==='string'&&d.trust)localStorage.setItem(TRUST,d.trust.slice(0,200))}catch(x){}}
+});
+frame.src=PORTAL;
+})();
 </script>
 </body>
 </html>

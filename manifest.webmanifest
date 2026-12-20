@@ -3,7 +3,7 @@
   "short_name": "PDoE",
   "start_url": "./?app=1",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#103f35",
   "theme_color": "#103f35",
   "icons": [
