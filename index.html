@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PDoE</title>
 <meta name="apple-mobile-web-app-title" content="PDoE">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#103f35">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-// From the home-screen icon: go straight to the portal. Opened normally: stay, so the page (with its logo) can be added.
-(function(){var app=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||/[?&]app=1/.test(location.search);if(app)location.replace("https://script.google.com/macros/s/AKfycby1X8pfVH2qQvNp9pste6SXwbVwEW4mljxT65HDQgtR1n1JvedT1o4sOP0p58I39siI/exec")})();
+// The home-screen icon is saved with ?app=1 and opens in the normal browser (Safari/Chrome keep the portal sign-in).
+// Opened from the QR code or a link: stay on this page so it can be added, and mark the address so the saved icon jumps.
+(function(){var sa=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);window.pdoeWebApp=sa;if(!sa&&/[?&]app=1/.test(location.search)){location.replace("https://script.google.com/macros/s/AKfycby1X8pfVH2qQvNp9pste6SXwbVwEW4mljxT65HDQgtR1n1JvedT1o4sOP0p58I39siI/exec")}else{try{history.replaceState(null,"",location.pathname+"?app=1")}catch(e){}}})();
 </script>
 <style>
 html,body{margin:0;min-height:100%;background:#103f35;color:#e7f4ed;font-family:"Kantumruy Pro","Khmer OS Siemreap",system-ui,sans-serif}
@@ -39,8 +37,10 @@ h1{font-size:22px;margin:6px 0 0}small{color:#b7d3c6;font-size:14.5px}
 <script>
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua),inApp=/Telegram|FBAN|FBAV|Instagram|Line\//.test(ua);
 var s=document.getElementById('steps');
+if(window.pdoeWebApp){document.getElementById('how').innerHTML='<b>⚠ រូបតំណាងនេះបើកជា Web App ដែលមិនចងចាំការចូលប្រព័ន្ធ</b><ol><li>លុបរូបតំណាង PDoE ចេញពីអេក្រង់</li><li>បើក Safari ហើយបន្ថែមម្ដងទៀត</li><li>ពេលឃើញ <b>Open as Web App</b> សូម<b>បិទ</b>វា រួចចុច <b>Add</b></li></ol>';s=null}
+if(s)
 s.innerHTML=inApp?'<li>ចុច <span class="k">⋮</span> ឬ <span class="k">…</span> ហើយជ្រើស <b>Open in browser</b> (Safari / Chrome)</li><li>បន្ទាប់មកធ្វើតាមជំហាននៅទីនោះ</li>'
-:ios?'<li>ចុចប៊ូតុងចែករំលែក <span class="k">⬆︎</span> (Safari)</li><li>ជ្រើស <b>Add to Home Screen</b></li><li>ចុច <b>Add</b></li>'
+:ios?'<li>ចុចប៊ូតុងចែករំលែក <span class="k">⬆︎</span> (Safari)</li><li>ជ្រើស <b>Add to Home Screen</b></li><li>បើឃើញ <b>Open as Web App</b> សូម<b>បិទ</b>វា</li><li>ចុច <b>Add</b></li>'
 :android?'<li>ចុច <span class="k">⋮</span> (Chrome)</li><li>ជ្រើស <b>Add to Home screen</b> ឬ <b>Install app</b></li><li>ចុច <b>Add</b> / <b>Install</b></li>'
 :'<li>នៅលើកុំព្យូទ័រ អាចចុច «បើកប្រព័ន្ធ» ខាងក្រោម</li>';
 </script>
